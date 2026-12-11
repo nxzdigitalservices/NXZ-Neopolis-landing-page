@@ -203,6 +203,10 @@ export const FeaturedProjectsSection: React.FC<FeaturedProjectsSectionProps> = (
                       </div>
                     </div>
 
+                    <p className="text-[11px] text-amber-800 bg-amber-50/90 border border-amber-200/80 rounded-lg px-2.5 py-2 mb-4 leading-snug font-medium">
+                      Note: Prices may vary. Contact our agent to know the real price and current availability.
+                    </p>
+
                     {/* Key Project Highlights */}
                     <div className="space-y-2 mb-6">
                       <div className="text-xs font-bold text-slate-900 uppercase tracking-wider">

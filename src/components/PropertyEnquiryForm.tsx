@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Send, CheckCircle2, AlertCircle, Shield, 
-  Building2, Sparkles 
+  Building2, Sparkles, MessageCircle 
 } from 'lucide-react';
 import { PROJECTS_DATA } from '../data/projectsData';
 import { 
@@ -234,6 +234,10 @@ export const PropertyEnquiryForm: React.FC<PropertyEnquiryFormProps> = ({
   };
 
   const isHorizontal = layout === 'horizontal';
+  const whatsappProjectLabel = propertyName || (selectedProject && selectedProject !== 'all' ? selectedProject : 'Neopolis luxury properties');
+  const whatsappUrl = `https://wa.me/919603155571?text=${encodeURIComponent(
+    `Hi, I would like to know the real price and current availability for ${whatsappProjectLabel}.`
+  )}`;
 
   return (
     <div className={
@@ -447,8 +451,8 @@ export const PropertyEnquiryForm: React.FC<PropertyEnquiryFormProps> = ({
           </div>
 
           {/* Row 2: Message & Submit Button Side-by-Side on Desktop */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
-            <div className="lg:col-span-9">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <div className="lg:col-span-8">
               <label htmlFor="message" className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
                 Message / Requirement <span className="text-rose-500">*</span>
               </label>
@@ -470,7 +474,7 @@ export const PropertyEnquiryForm: React.FC<PropertyEnquiryFormProps> = ({
               {fieldErrors.message && <p className="mt-1 text-xs text-rose-600">{fieldErrors.message}</p>}
             </div>
 
-            <div className="lg:col-span-3">
+            <div className="lg:col-span-4 lg:pt-6 flex flex-col gap-2.5">
               <button
                 type="submit"
                 disabled={isSubmitting}
@@ -488,6 +492,16 @@ export const PropertyEnquiryForm: React.FC<PropertyEnquiryFormProps> = ({
                   </>
                 )}
               </button>
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2.5 sm:py-3 px-6 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-sm rounded-xl shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-2"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Chat on WhatsApp</span>
+              </a>
             </div>
           </div>
 
@@ -693,35 +707,47 @@ export const PropertyEnquiryForm: React.FC<PropertyEnquiryFormProps> = ({
             )}
           </div>
 
-          {/* Action Buttons: Submit & Optional Cancel */}
-          <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-            {onClose && (
-              <button
-                type="button"
-                onClick={onClose}
-                disabled={isSubmitting}
-                className="py-2.5 px-5 border border-slate-300 hover:bg-slate-100 active:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition-all cursor-pointer text-center"
-              >
-                Close
-              </button>
-            )}
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="flex-1 py-3 px-6 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm rounded-xl shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-            >
-              {isSubmitting ? (
-                <>
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>Submitting to Google Sheets...</span>
-                </>
-              ) : (
-                <>
-                  <Send className="w-4 h-4" />
-                  <span>Submit Enquiry</span>
-                </>
+          {/* Action Buttons: Submit, Optional Cancel & Chat on WhatsApp */}
+          <div className="space-y-2.5 pt-1">
+            <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-3">
+              {onClose && (
+                <button
+                  type="button"
+                  onClick={onClose}
+                  disabled={isSubmitting}
+                  className="py-2.5 px-5 border border-slate-300 hover:bg-slate-100 active:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition-all cursor-pointer text-center"
+                >
+                  Close
+                </button>
               )}
-            </button>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="flex-1 py-3 px-6 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm rounded-xl shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                {isSubmitting ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <span>Submitting to Google Sheets...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" />
+                    <span>Submit Enquiry</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-3 px-6 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-sm rounded-xl shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-2"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Chat on WhatsApp</span>
+            </a>
           </div>
 
           {/* Bottom Trust & Privacy Guarantee */}

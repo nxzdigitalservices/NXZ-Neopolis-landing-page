@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
   X, Building2, Sparkles, Shield, Send, CheckCircle2, 
-  MapPin, Compass, Layers, Phone, Mail, User, Clock
+  MapPin, Compass, Layers, Phone, Mail, User, Clock, MessageCircle
 } from 'lucide-react';
 import { sendDataToGoogleSheet, saveEnquiryLocally } from '../services/leadService';
 import { EnquirySubmissionRecord } from '../types';
@@ -329,7 +329,7 @@ export const RiseBy9Modal: React.FC<RiseBy9ModalProps> = ({
               {fieldErrors.message && <p className="mt-1 text-xs text-rose-600">{fieldErrors.message}</p>}
             </div>
 
-            <div className="pt-2">
+            <div className="pt-2 space-y-2.5">
               <button
                 type="submit"
                 disabled={isSubmitting}
@@ -347,6 +347,16 @@ export const RiseBy9Modal: React.FC<RiseBy9ModalProps> = ({
                   </>
                 )}
               </button>
+
+              <a
+                href={`https://wa.me/919603155571?text=${encodeURIComponent('Hi, I would like to know the real price and current availability for Rise By 9.')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Chat on WhatsApp</span>
+              </a>
             </div>
 
             <p className="text-[11px] text-center text-slate-400 pt-1">

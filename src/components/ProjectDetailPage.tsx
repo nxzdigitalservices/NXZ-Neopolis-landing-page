@@ -126,6 +126,10 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               <div className="text-xs sm:text-sm font-bold text-slate-800">{project.possessionYear}</div>
             </div>
           </div>
+
+          <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200/90 rounded-xl px-3.5 py-2.5 font-medium">
+            Note: Prices may vary. Contact our agent to know the real price and current availability.
+          </p>
         </div>
 
         {/* 2. PROJECT IMAGES SLIDESHOW: Changes every 3 seconds, loops 1 to 5 to 1, Positioned ABOVE Description */}
@@ -479,6 +483,10 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                 <span>{project.exclusivePricingChart.exclusions}</span>
               </div>
             </div>
+
+            <p className="text-xs text-amber-800 bg-amber-50/90 border border-amber-200 rounded-xl px-3.5 py-2.5 font-medium">
+              Note: Prices may vary. Contact our agent to know the real price and current availability.
+            </p>
           </div>
         )}
 
@@ -594,6 +602,10 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                 </div>
               )}
             </div>
+
+            <p className="text-xs text-amber-800 bg-amber-50/90 border border-amber-200 rounded-xl px-3.5 py-2.5 font-medium">
+              Note: Prices may vary. Contact our agent to know the real price and current availability.
+            </p>
           </div>
         )}
 
@@ -679,6 +691,9 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                   </h4>
                   <div className="text-xs text-slate-500 mt-1">{p.configurations.join(', ')}</div>
                   <div className="text-sm font-extrabold text-blue-700 mt-2">{p.startingPrice}</div>
+                  <p className="text-[11px] text-amber-800 bg-amber-50/90 border border-amber-200/80 rounded-lg px-2 py-1.5 mt-2 leading-snug font-medium">
+                    Note: Prices may vary. Contact our agent to know the real price and current availability.
+                  </p>
                 </div>
               </div>
             ))}

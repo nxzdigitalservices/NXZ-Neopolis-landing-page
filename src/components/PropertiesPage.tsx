@@ -208,6 +208,10 @@ export const PropertiesPage: React.FC<PropertiesPageProps> = ({
                       </div>
                     </div>
 
+                    <p className="mt-2.5 text-[11px] text-amber-800 bg-amber-50/90 border border-amber-200/80 rounded-lg px-2.5 py-1.5 leading-snug font-medium">
+                      Note: Prices may vary. Contact our agent to know the real price and current availability.
+                    </p>
+
                     {/* Size & Possession Tags */}
                     <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
                       <span>Sizes: <strong className="text-slate-700">{project.areaRange}</strong></span>
